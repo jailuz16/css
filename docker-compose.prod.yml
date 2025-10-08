@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  todo-app:
+    image: tuusuario/todo-app:latest  # Reemplaza con tu imagen en DockerHub
+    container_name: todo-app-production
+    ports:
+      - "80:80"
+    restart: always
+    volumes:
+      - nginx-logs:/var/log/nginx
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.todo-app.rule=Host(`todoapp.tudominio.com`)"  # Opcional para producción
+      - "traefik.http.routers.todo-app.entrypoints=web"
+    networks:
+      - todo-prod-network
+
+networks:
+  todo-prod-network:
+    driver: bridge
+    name: todo-app-prod-network
+
+volumes:
+  nginx-logs:
+    driver: local

@@ -1,0 +1,40 @@
+# Archivos del sistema
+.git
+.gitignore
+README.md
+.dockerignore
+.env
+.env.local
+.env.production
+.vscode
+.idea
+
+# Logs y cache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Dependencias
+node_modules
+npm-debug.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de Docker
+docker-compose.override.yml
+docker-compose.debug.yml
+
+# Directorios de desarrollo
+nginx-logs/
+dist/
+build/
+.coverage
+.nyc_output
+
+# Archivos temporales
+*.tmp
+*.temp
